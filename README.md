@@ -12,14 +12,14 @@ Rail Booking is being designed as a modular reservation system that includes tra
 search, seat inventory, passenger management, booking holds, PNR lookup,
 cancellation, payment processing, and notifications.
 
-The backend is built with Java 21 and Spring Boot, with PostgreSQL for persistent
+The backend is built with Java 25 and Spring Boot, with PostgreSQL for persistent
 data, Redis for fast and concurrent operations, and Flyway for database migrations.
 
 ## Current Technology Stack
 
 | Area | Technology |
 | --- | --- |
-| Language | Java 21 |
+| Language | Java 25 |
 | Backend | Spring Boot 4.2 |
 | Database | PostgreSQL |
 | Cache | Redis |
@@ -71,7 +71,7 @@ Harsh/
 
 Install the following tools before running the project:
 
-- Java 21 or newer
+- Java 25 or newer
 - Maven 3.9+, or use the included Maven Wrapper
 - PostgreSQL
 - Redis
