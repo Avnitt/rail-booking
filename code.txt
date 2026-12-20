@@ -1,0 +1,79 @@
+rail-booking/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                       # Maven build + Testcontainers + client lint/build
+├── docs/
+│   ├── adr/
+│   │   └── 001-booking-engine.md        # Why modular monolith, Redis Lua, outbox, bitmasks
+│   └── architecture/                    # ER diagram, sequence diagrams, scale-out notes
+├── infra/                               # Terraform / Render / Neon / Upstash configs later
+├── load-tests/
+│   └── tatkal-burst.js                  # k6 burst-traffic test script
+├── server/                              # Java 21 + Spring Boot (Maven)
+│   ├── .mvn/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/railbooking/
+│   │   │   │   ├── RailBookingApplication.java
+│   │   │   │   ├── shared/              # Reusable core infrastructure
+│   │   │   │   │   ├── config/          # Redis, Virtual Threads, Jackson, OpenAPI
+│   │   │   │   │   ├── exception/       # GlobalExceptionHandler & API error model
+│   │   │   │   │   ├── idempotency/     # Idempotency-Key filter/store
+│   │   │   │   │   ├── lock/            # Redis Lua script loader & helper
+│   │   │   │   │   ├── outbox/          # Outbox entity, repo, scheduled publisher
+│   │   │   │   │   └── web/             # Request ID / logging / CORS
+│   │   │   │   ├── auth/                # controller, service, entity, repository, dto
+│   │   │   │   ├── catalog/             # Trains, stations, routes, coaches, schedules
+│   │   │   │   ├── inventory/           # Segment bitmasks, availability, quotas, holds
+│   │   │   │   ├── booking/             # State machine, PNR, RAC/Waitlist, cancellations
+│   │   │   │   ├── payment/             # Payment intent stub, webhook handler, refunds
+│   │   │   │   └── notification/        # Outbox event listeners (email/SMS stubs)
+│   │   │   └── resources/
+│   │   │       ├── application.yml
+│   │   │       ├── application-local.yml
+│   │   │       ├── application-prod.yml
+│   │   │       ├── db/migration/
+│   │   │       │   └── V1__init_schema.sql
+│   │   │       └── redis/scripts/
+│   │   │           ├── hold_berth.lua
+│   │   │           └── release_berth.lua
+│   │   └── test/
+│   │       └── java/com/railbooking/
+│   │           ├── AbstractIntegrationTest.java   # Testcontainers Postgres + Redis
+│   │           ├── inventory/
+│   │           │   └── SegmentBitmaskTest.java
+│   │           └── booking/
+│   │               └── BookingConcurrencyIT.java
+│   ├── Dockerfile
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── pom.xml
+├── client/                              # React + TypeScript + Vite
+│   ├── public/
+│   ├── src/
+│   │   ├── api/                         # client.ts, auth.ts, trains.ts, bookings.ts
+│   │   ├── components/
+│   │   │   ├── layout/                  # Navbar, Footer, PageShell
+│   │   │   └── ui/                      # Button, Input, Modal, Badge
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   ├── search/                  # From/to station, date, class, quota
+│   │   │   ├── trains/                  # Train list, route stops, availability grid
+│   │   │   ├── booking/                 # Passenger form, berth preference, hold timer
+│   │   │   └── pnr/                     # PNR lookup, ticket summary, cancel flow
+│   │   ├── hooks/                       # useAuth.ts, useHoldTimer.ts
+│   │   ├── types/                       # api.ts, booking.ts, train.ts
+│   │   ├── utils/                       # idempotency.ts, formatters.ts
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── .env.example
+├── .gitignore
+├── AGENTS.md                            # Coding rules for Copilot / ChatGPT / Gemini
+├── docker-compose.yml                   # Local PostgreSQL + Redis
+└── README.md
