@@ -1,0 +1,7 @@
+.status-shell { max-width: 52rem; margin: 0 auto; padding: 2rem; }
+.status-shell section { border-top: 1px solid #d8dee8; margin-top: 1.5rem; padding-top: 1rem; }
+.status-shell form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.status-shell label { display: grid; gap: .25rem; }
+.status-shell input { padding: .45rem; max-width: 16rem; }
+.status-shell button { padding: .5rem .8rem; }
+.status-shell pre { white-space: pre-wrap; overflow-wrap: anywhere; }

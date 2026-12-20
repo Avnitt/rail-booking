@@ -14,7 +14,7 @@ function App() {
   const [hold, setHold] = useState<HoldResponse>()
   const [booking, setBooking] = useState<BookingResponse>()
   const [bookingId, setBookingId] = useState('')
-  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID())
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => crypto.randomUUID())
   const [holdResult, setHoldResult] = useState<Result>()
   const [bookingResult, setBookingResult] = useState<Result>()
   const [lookupResult, setLookupResult] = useState<Result>()

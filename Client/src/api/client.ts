@@ -7,10 +7,15 @@ type RequestOptions = Omit<RequestInit, 'body' | 'method'> & {
 }
 
 export class ApiRequestError extends Error {
-  constructor(public readonly status: number, public readonly payload: ApiError | unknown) {
+  readonly status: number
+  readonly payload: ApiError | unknown
+
+  constructor(status: number, payload: ApiError | unknown) {
     super(typeof payload === 'object' && payload !== null && 'message' in payload && typeof payload.message === 'string'
       ? payload.message
       : `Request failed with HTTP ${status}`)
+    this.status = status
+    this.payload = payload
     this.name = 'ApiRequestError'
   }
 }
